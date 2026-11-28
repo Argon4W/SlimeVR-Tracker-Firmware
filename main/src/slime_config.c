@@ -142,17 +142,6 @@ const slime_nvs_context_config_t nvs_context_config = {
 	.namespace = CONFIG_SLIME_NVS_NAMESPACE, /*!< Configurable NVS namespace. */
 };
 
-const slime_wifi_context_config_t wifi_context_config = {
-	.wifi_sta_config = {									/*!< The Wi-Fi station configuration. */
-		.ssid				= CONFIG_SLIME_WIFI_CRED_SSID,	/*!< Configurable Wi-Fi credential SSID. */
-		.password			= CONFIG_SLIME_WIFI_CRED_PASS,	/*!< Configurable Wi-Fi credential Password. */
-		.scan_method		= WIFI_ALL_CHANNEL_SCAN,		/*!< Do all channel scan. */
-		.sort_method		= WIFI_CONNECT_AP_BY_SIGNAL,	/*!< Scan results sorted by signal. */
-		.threshold.authmode	= WIFI_AUTH_WPA_WPA2_PSK		/*!< Recommended security threshold. */
-	},
-	.credential_retry_count_max = CONFIG_SLIME_WIFI_MAX_RETRY_COUNT /*!< Configurable maximum retry count. */
-};
-
 const slime_gpio_context_config_t gpio_context_config = {
 	.led_gpio_config = {									/*!< The configuration of the LED GPIO. */
 		.pin_bit_mask	= 1ULL << CONFIG_SLIME_GPIO_LED,	/*!< The configurable GPIO Num of the LED on the sensor board. */
@@ -331,7 +320,42 @@ const slime_magneto_context_config_t slime_magneto_context_config = {
 	}
 };
 
-const slime_sensor_context_type_t slime_sensor_context_type_table[8] = {
+const slime_wifi_context_config_t wifi_context_config = {
+	.wifi_sta_config = {									/*!< The Wi-Fi station configuration. */
+		.ssid				= CONFIG_SLIME_WIFI_CRED_SSID,	/*!< Configurable Wi-Fi credential SSID. */
+		.password			= CONFIG_SLIME_WIFI_CRED_PASS,	/*!< Configurable Wi-Fi credential Password. */
+		.scan_method		= WIFI_ALL_CHANNEL_SCAN,		/*!< Do all channel scan. */
+		.sort_method		= WIFI_CONNECT_AP_BY_SIGNAL,	/*!< Scan results sorted by signal. */
+		.threshold.authmode	= WIFI_AUTH_WPA_WPA2_PSK		/*!< Recommended security threshold. */
+	},
+	.credential_retry_count_max = CONFIG_SLIME_WIFI_MAX_RETRY_COUNT /*!< Configurable maximum retry count. */
+};
+
+const slime_network_context_config_t network_context_config = {
+	.network_tick_config = {											/*!< The network tick context configuration. */
+		.socket_context_config.bind_address = {							/*!< The bind address of the UDP context configuration. */
+			.addr = INADDR_ANY,											/*!< Bind to local address. */
+			.port = htons(CONFIG_SLIME_NETWORK_TICK_UDP_SOCKET_PORT),	/*!< Configurable port of the UDP socket. */
+		},
+		.buffer_context_config = {								/*!< The IO context configuration of the network tick context. */
+			.length	= CONFIG_SLIME_NETWORK_TICK_BUFFER_SIZE,	/*!< Configurable size of the buffer to send or receive the packet. */
+			.flags	= MALLOC_CAP_DEFAULT,						/*!< We don't need extra heap capabilities. */
+		},
+		.handshake_packet_period	= CONFIG_SLIME_NETWORK_TICK_HANDSHAKE_PACKET_PERIOD,	/*!< Configurable handshake packet sending period of the network tick. */
+		.info_packet_period			= CONFIG_SLIME_NETWORK_TICK_INFO_PACKET_PERIOD,			/*!< Configurable config packet sending period of the network tick. */
+		.keep_alive_period			= CONFIG_SLIME_NETWORK_TICK_KEEP_ALIVE_PERIOD,			/*!< Configurable keep alive period of the network tick if no server packet received. */
+		.loop_period				= CONFIG_SLIME_NETWORK_TICK_TASK_LOOP_PERIOD,			/*!< Configurable loop cooldown period of the network tick when error occurred. */
+		.tick_rate					= CONFIG_SLIME_NETWORK_TICK_TASK_TICK_RATE				/*!< Configurable tick rate of the network tick. */
+	},
+	.network_tick_task_config = {											/*!< The network tick task configuration. */
+		.task_core_id		= CONFIG_SLIME_NETWORK_TICK_TASK_CORE_ID,		/*!< Configurable core ID of the network task. */
+		.task_stack_depth	= CONFIG_SLIME_NETWORK_TICK_TASK_STACK_DEPTH,	/*!< Configurable stack depth of the network task. */
+		.task_priority		= CONFIG_SLIME_NETWORK_TICK_TASK_PRIORITY,		/*!< Configurable priority of the network task. */
+		.task_name			= "slime_network_udp_task"						/*!< The name of the network task. */
+	}
+};
+
+const slime_sensor_context_type_t slime_sensor_context_type_table[8U] = {
 	{															/*!< The sensor type of sensor board ID 000 (Currently empty). */
 		.sensor_context_new	= slime_empty_sensor_context_new,	/*!< The sensor context creation function handle of the empty sensor context. */
 		.config				= NULL,								/*!< No configuration for empty sensor context. */
@@ -374,7 +398,7 @@ const slime_sensor_context_type_t slime_sensor_context_type_table[8] = {
 	}
 };
 
-const slime_fusion_context_type_t slime_fusion_context_type_table[1] = {
+const slime_fusion_context_type_t slime_fusion_context_type_table[1U] = {
 	{														/*!< The fusion context type of VQF. */
 		.fusion_context_new = slime_vqf_fusion_context_new,	/*!< The fusion context creation function handle of VQF fusion context. */
 		.enu_to_fusion_quaternion = {	/*!< VQF is already ENU frame. */
@@ -389,29 +413,5 @@ const slime_fusion_context_type_t slime_fusion_context_type_table[1] = {
 		.timestamp_seconds_to_fusion_scale	= 0.0f,						/*!< VQF does not require timestamp. */
 		.name								= "VQF",					/*!< The name of the VQF fusion. */
 		.config								= &vqf_params				/*!< Use default VQF parameters. */
-	}
-};
-
-const slime_network_context_config_t network_context_config = {
-	.network_tick_config = {											/*!< The network tick context configuration. */
-		.socket_context_config.bind_address = {							/*!< The bind address of the UDP context configuration. */
-			.addr = INADDR_ANY,											/*!< Bind to local address. */
-			.port = htons(CONFIG_SLIME_NETWORK_TICK_UDP_SOCKET_PORT),	/*!< Configurable port of the UDP socket. */
-		},
-		.buffer_context_config = {								/*!< The IO context configuration of the network tick context. */
-			.length	= CONFIG_SLIME_NETWORK_TICK_BUFFER_SIZE,	/*!< Configurable size of the buffer to send or receive the packet. */
-			.flags	= MALLOC_CAP_DEFAULT,						/*!< We don't need extra heap capabilities. */
-		},
-		.handshake_packet_period	= CONFIG_SLIME_NETWORK_TICK_HANDSHAKE_PACKET_PERIOD,	/*!< Configurable handshake packet sending period of the network tick. */
-		.info_packet_period			= CONFIG_SLIME_NETWORK_TICK_INFO_PACKET_PERIOD,			/*!< Configurable config packet sending period of the network tick. */
-		.keep_alive_period			= CONFIG_SLIME_NETWORK_TICK_KEEP_ALIVE_PERIOD,			/*!< Configurable keep alive period of the network tick if no server packet received. */
-		.loop_period				= CONFIG_SLIME_NETWORK_TICK_TASK_LOOP_PERIOD,			/*!< Configurable loop cooldown period of the network tick when error occurred. */
-		.tick_rate					= CONFIG_SLIME_NETWORK_TICK_TASK_TICK_RATE				/*!< Configurable tick rate of the network tick. */
-	},
-	.network_tick_task_config = {											/*!< The network tick task configuration. */
-		.task_core_id		= CONFIG_SLIME_NETWORK_TICK_TASK_CORE_ID,		/*!< Configurable core ID of the network task. */
-		.task_stack_depth	= CONFIG_SLIME_NETWORK_TICK_TASK_STACK_DEPTH,	/*!< Configurable stack depth of the network task. */
-		.task_priority		= CONFIG_SLIME_NETWORK_TICK_TASK_PRIORITY,		/*!< Configurable priority of the network task. */
-		.task_name			= "slime_network_udp_task"						/*!< The name of the network task. */
 	}
 };

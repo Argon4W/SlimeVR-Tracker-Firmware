@@ -23,11 +23,6 @@ extern "C" {
 extern const slime_nvs_context_config_t nvs_context_config;
 
 /**
- * @brief The configuration of the Wi-Fi context.
- */
-extern const slime_wifi_context_config_t wifi_context_config;
-
-/**
  * @brief The configuration of the GPIO context.
  */
 extern const slime_gpio_context_config_t gpio_context_config;
@@ -58,19 +53,24 @@ extern const slime_button_context_config_t button_context_config;
 extern const slime_magneto_context_config_t slime_magneto_context_config;
 
 /**
- * @brief The table of the sensor context types by sensor board ID.
+ * @brief The configuration of the Wi-Fi context.
  */
-extern const slime_sensor_context_type_t slime_sensor_context_type_table[8];
-
-/**
- * @brief The table of the fusion context types by fusion context type ID.
- */
-extern const slime_fusion_context_type_t slime_fusion_context_type_table[1];
+extern const slime_wifi_context_config_t wifi_context_config;
 
 /**
  * @brief The configuration of the network context.
  */
 extern const slime_network_context_config_t network_context_config;
+
+/**
+ * @brief The table of the sensor context types by sensor board ID.
+ */
+extern const slime_sensor_context_type_t slime_sensor_context_type_table[8U];
+
+/**
+ * @brief The table of the fusion context types by fusion context type ID.
+ */
+extern const slime_fusion_context_type_t slime_fusion_context_type_table[1U];
 
 #ifdef __cplusplus
 }

@@ -5,6 +5,9 @@ dependencies:
   qmc6309-pid:
     git: https://github.com/Argon4W/qmc6309-pid.git
     version: '*'
+  mmc5603-pid:
+    git: https://github.com/Argon4W/mmc5603-pid.git
+    version: '*'
   magneto-esp:
     git: https://github.com/Argon4W/magneto-esp.git
     version: '*'
