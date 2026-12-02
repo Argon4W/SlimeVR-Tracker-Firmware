@@ -111,7 +111,7 @@ static const slime_lsm6dsv_qmc6309_sensor_context_config_t slime_lsm6dsv_qmc6309
  */
 static const vqf_params_t vqf_params = {
 	.tau_acc							= 3.0f,
-	.tau_mag							= 3.0f,
+	.tau_mag							= 9.0f,
 	.motion_bias_est_enabled			= true,
 	.rest_bias_est_enabled				= true,
 	.mag_dist_rejection_enabled			= true,

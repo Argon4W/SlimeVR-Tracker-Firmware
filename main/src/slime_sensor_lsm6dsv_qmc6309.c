@@ -729,7 +729,7 @@ slime_sensor_error_t slime_lsm6dsv_qmc6309_sensor_context_new(
 	// Log the progress.
 	SLIME_LSM6DSV_QMC6309_SENSOR_LOG("Configuring LSM6DSV.");
 
-	// LSM6DSV sensor board has external pull-up for sensor hub for better stability, but the sensor board has external pull-up resisters..
+	// LSM6DSV sensor board has internal pull-up for sensor hub for better stability, but the sensor board has external pull-up resistors.
 	ESP_GOTO_ON_ERROR((esp_err_t) lsm6dsv_sh_master_interface_pull_up_set(lsm6dsv_context, PROPERTY_DISABLE), error_imu, TAG, "Failed to disable sensor hub internal pull-up of LSM6DSV.");
 
 	// Temporarily disable the sensor hub for not interfering the subsequent QMC6309 initialization.

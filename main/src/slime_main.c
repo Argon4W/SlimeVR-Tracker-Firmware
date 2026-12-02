@@ -314,8 +314,8 @@ void app_main(void) {
 		/* screen_context	= */ screen_context,
 		/* position_x		= */ 0,
 		/* position_y		= */ 0,
-		/* size_x			= */ 96,
-		/* size_y			= */ 54,
+		/* size_x			= */ 96U,
+		/* size_y			= */ 54U,
 		/* color_rgba8888	= */ 0x000000FFU
 	);
 
@@ -337,8 +337,8 @@ void app_main(void) {
 			/* screen_context	= */ screen_context,
 			/* position_x		= */ 0,
 			/* position_y		= */ 0,
-			/* size_x			= */ 96,
-			/* size_y			= */ 54,
+			/* size_x			= */ 96U,
+			/* size_y			= */ 54U,
 			/* color_rgba8888	= */ 0xFFFFFFFFU
 		);
 
@@ -348,8 +348,8 @@ void app_main(void) {
 			/* bitmap_info			= */ &logo_bitmap,
 			/* position_x			= */ 0,
 			/* position_y			= */ 0,
-			/* size_x				= */ 96U,
-			/* size_y				= */ 54U,
+			/* size_x				= */ 96,
+			/* size_y				= */ 54,
 			/* bitmap_offset_x		= */ 0U,
 			/* bitmap_offset_x		= */ 0U,
 			/* bitmap_a8_multiplier	= */ (uint8_t) alpha

@@ -722,7 +722,7 @@ slime_sensor_error_t slime_lsm6dsv_mmc5603_sensor_context_new(
 	// Log the progress.
 	SLIME_LSM6DSV_MMC5603_SENSOR_LOG("Configuring LSM6DSV.");
 
-	// LSM6DSV sensor board has external pull-up for sensor hub for better stability, but the sensor board has external pull-up resisters..
+	// LSM6DSV sensor board has internal pull-up for sensor hub for better stability, but the sensor board has external pull-up resistors.
 	ESP_GOTO_ON_ERROR((esp_err_t) lsm6dsv_sh_master_interface_pull_up_set(lsm6dsv_context, PROPERTY_DISABLE), error_imu, TAG, "Failed to disable sensor hub internal pull-up of LSM6DSV.");
 
 	// Temporarily disable the sensor hub for not interfering the subsequent MMC5603 initialization.
@@ -800,7 +800,7 @@ slime_sensor_error_t slime_lsm6dsv_mmc5603_sensor_context_new(
 	ESP_GOTO_ON_ERROR((esp_err_t) mmc5603_raw_product_id_get(mmc5603_context, &mmc5603_product_id), error_mag, TAG, "Failed to read product ID of MMC5603.");
 
 	// Compare the ID with the reference value.
-	ESP_GOTO_ON_FALSE(mmc5603_product_id == MMC5603_PRODUCT_ID_REF || mmc5603_product_id == 0x00U, ESP_ERR_INVALID_RESPONSE, error_mag, TAG, "Failed to match product ID of MMC5603 %" PRIu8 ".", mmc5603_product_id);
+	ESP_GOTO_ON_FALSE(mmc5603_product_id == MMC5603_PRODUCT_ID_REF || mmc5603_product_id == 0x00U, ESP_ERR_INVALID_RESPONSE, error_mag, TAG, "Failed to match product ID of MMC5603.");
 
 	// Log the progress.
 	SLIME_LSM6DSV_MMC5603_SENSOR_LOG("Resetting MMC5603.");
